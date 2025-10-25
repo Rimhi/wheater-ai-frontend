@@ -2,9 +2,7 @@
   <div class="space-y-6">
     <MainCard />
 
-    <!-- Weather Details Grid -->
     <div class="grid grid-cols-2 gap-6">
-      <!-- Wind Card -->
       <DescriptionCard
         :icon="LuWind"
         title="Viento"
@@ -12,7 +10,6 @@
         :value="`${Math.round(weatherStore.currentWindSpeed)}km/h`"
       />
 
-      <!-- Rain Chance Card -->
       <DescriptionCard
         :icon="LuCloudRain"
         title="Probabilidad de lluvia"
@@ -20,7 +17,6 @@
         :value="`${Math.round(weatherStore.currentHumidity)}%`"
       />
 
-      <!-- Pressure Card -->
       <DescriptionCard
         :icon="LuGauge"
         title="Presion"
@@ -28,7 +24,6 @@
         :value="`${Math.round(weatherStore.currentPressure)} hpa`"
       />
 
-      <!-- UV Index Card -->
       <DescriptionCard
         :icon="LuSun"
         title="Rayos UV "

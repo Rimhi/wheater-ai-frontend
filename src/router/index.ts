@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
 
-// Importar vistas
 import HomeView from '@/views/HomeView.vue'
 import ChatView from '@/views/ChatView.vue'
 
@@ -22,7 +21,6 @@ const routes: RouteRecordRaw[] = [
       title: 'Chat del Clima',
     },
   },
-  // Ruta 404 - Not Found
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',

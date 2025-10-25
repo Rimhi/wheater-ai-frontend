@@ -3,7 +3,6 @@ import { setActivePinia, createPinia } from 'pinia'
 import { useChatStore } from '@/stores/chatStore'
 import { ChatService } from '@/services/chatService'
 
-// Mock del ChatService
 vi.mock('@/services/chatService', () => ({
   ChatService: {
     getChats: vi.fn(),
@@ -35,29 +34,24 @@ describe('chatStore', () => {
       },
     ]
 
-    // Configurar el mock para devolver los chats de prueba
     vi.mocked(ChatService.getChats).mockResolvedValue(mockChats)
 
     const store = useChatStore()
     await store.loadChats()
 
-    // Verificar que se llamó al servicio
     expect(ChatService.getChats).toHaveBeenCalled()
 
-    // Verificar que los chats se cargaron correctamente
     expect(store.chats).toEqual(mockChats)
     expect(store.loading).toBe(false)
     expect(store.error).toBeNull()
   })
 
   it('maneja errores al cargar chats', async () => {
-    // Configurar el mock para lanzar un error
     vi.mocked(ChatService.getChats).mockRejectedValue(new Error('Error de red'))
 
     const store = useChatStore()
     await store.loadChats()
 
-    // Verificar que se manejó el error correctamente
     expect(store.error).toBe('Error cargando chats')
     expect(store.loading).toBe(false)
   })
@@ -80,16 +74,13 @@ describe('chatStore', () => {
       ],
     }
 
-    // Configurar el mock para devolver el chat de prueba
     vi.mocked(ChatService.getChat).mockResolvedValue(mockChat)
 
     const store = useChatStore()
     await store.loadChat(1)
 
-    // Verificar que se llamó al servicio con el ID correcto
     expect(ChatService.getChat).toHaveBeenCalledWith(1)
 
-    // Verificar que el chat se cargó correctamente
     expect(store.currentChat).toEqual(mockChat)
     expect(store.loading).toBe(false)
     expect(store.error).toBeNull()

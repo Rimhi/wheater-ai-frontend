@@ -28,13 +28,11 @@ const handleRefresh = async () => {
 
   try {
     if (weatherStore.location) {
-      // Refresh current location weather
       await weatherStore.fetchWeatherData(
         weatherStore.location.latitude,
         weatherStore.location.longitude,
       )
     } else {
-      // Get current location weather
       await weatherStore.getCurrentLocationWeather()
     }
   } catch (error) {

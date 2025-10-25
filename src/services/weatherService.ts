@@ -10,7 +10,6 @@ export class WeatherService {
     longitude: number,
     timezone: string = 'auto',
   ): Promise<WeatherData> {
-    console.log({ latitude, longitude })
     const params = new URLSearchParams({
       latitude: latitude.toString(),
       longitude: longitude.toString(),

@@ -34,7 +34,6 @@ const formatDate = (dateString: string) => {
 
 <template>
   <div class="flex flex-col h-full bg-gray-50 border-blue-200 border-t-2 pt-2">
-    <!-- Chat List -->
     <div class="flex-1 overflow-y-auto">
       <div v-if="chats.length === 0" class="p-6 text-center">
         <p class="text-sm">No hay conversaciones aún</p>
