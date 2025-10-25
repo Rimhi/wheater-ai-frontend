@@ -1,6 +1,8 @@
 import type { WeatherData, WeatherLocation } from '@/types/weather'
 
-const BASE_URL = 'https://api.open-meteo.com/v1'
+const BASE_URL = import.meta.env.VITE_API_URL_WEATHER
+
+const BASE_URL_GEOCODING = import.meta.env.VITE_API_URL_GEOCODING
 
 export class WeatherService {
   static async getWeatherData(
@@ -76,7 +78,7 @@ export class WeatherService {
     const response = await fetch(`${BASE_URL}/forecast?${params}`)
 
     if (!response.ok) {
-      throw new Error(`Error fetching weather data: ${response.statusText}`)
+      throw new Error(`Error buscando datos del clima: ${response.statusText}`)
     }
 
     return await response.json()
@@ -90,10 +92,10 @@ export class WeatherService {
       format: 'json',
     })
 
-    const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`)
+    const response = await fetch(`${BASE_URL_GEOCODING}/search?${params}`)
 
     if (!response.ok) {
-      throw new Error(`Error searching location: ${response.statusText}`)
+      throw new Error(`Error buscando ubicación: ${response.statusText}`)
     }
 
     const data = await response.json()
@@ -103,7 +105,7 @@ export class WeatherService {
   static async getCurrentLocation(): Promise<{ latitude: number; longitude: number }> {
     return new Promise((resolve, reject) => {
       if (!navigator.geolocation) {
-        reject(new Error('Geolocation is not supported by this browser'))
+        reject(new Error('Geolocalización no es compatible con este navegador'))
         return
       }
 
@@ -115,7 +117,7 @@ export class WeatherService {
           })
         },
         (error) => {
-          reject(new Error(`Geolocation error: ${error.message}`))
+          reject(new Error(`Error geolocalización: ${error.message}`))
         },
         {
           enableHighAccuracy: true,

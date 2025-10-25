@@ -102,8 +102,8 @@ export const useWeatherStore = defineStore('weather', () => {
       }
       currentWeather.value = weatherData
     } catch (err) {
-      error.value = err instanceof Error ? err.message : 'Error fetching weather data'
-      console.error('Error fetching weather data:', err)
+      error.value = err instanceof Error ? err.message : 'Error obteniendo datos del clima'
+      console.error('Error obteniendo datos del clima:', err)
     } finally {
       loading.value = false
     }
@@ -113,8 +113,8 @@ export const useWeatherStore = defineStore('weather', () => {
     try {
       return await WeatherService.searchLocation(query)
     } catch (err) {
-      error.value = err instanceof Error ? err.message : 'Error searching location'
-      console.error('Error searching location:', err)
+      error.value = err instanceof Error ? err.message : 'Error buscando ubicación'
+      console.error('Error buscando ubicación:', err)
       return []
     }
   }
@@ -128,8 +128,8 @@ export const useWeatherStore = defineStore('weather', () => {
       const coords = await WeatherService.getCurrentLocation()
       await fetchWeatherData(coords.latitude, coords.longitude)
     } catch (err) {
-      error.value = err instanceof Error ? err.message : 'Error getting current location'
-      console.error('Error getting current location:', err)
+      error.value = err instanceof Error ? err.message : 'Error obteniendo ubicación actual'
+      console.error('Error obteniendo ubicación actual:', err)
     }
   }
 

@@ -1,6 +1,6 @@
 import type { Chat, SendMessageResponse } from '../types/chat'
 
-const BASE_URL = 'http://localhost:8000/api'
+const BASE_URL = import.meta.env.VITE_API_URL_CHAT
 
 export class ChatService {
   static async getChats(): Promise<Chat[]> {
