@@ -1,6 +1,5 @@
 <template>
   <div class="w-64 h-screen bg-white border-r border-gray-200 flex flex-col">
-    <!-- Logo -->
     <div class="p-6 border-b border-gray-200">
       <div class="flex items-center space-x-2">
         <div
@@ -8,50 +7,62 @@
         >
           <LuCloudRain class="w-5 h-5 text-white" />
         </div>
-        <span class="text-xl font-bold text-gray-800">Cuacane</span>
+        <span class="text-xl font-bold text-gray-800">Weather AI</span>
       </div>
     </div>
 
-    <!-- Navigation -->
     <nav class="flex-1 p-4">
       <ul class="space-y-2">
         <li>
-          <a
-            href="#"
-            class="flex items-center space-x-3 px-3 py-2 rounded-lg bg-blue-50 text-blue-600 font-medium"
+          <router-link
+            to="/"
+            :class="[
+              'flex items-center space-x-3 px-3 py-2 rounded-lg  font-medium',
+              { 'text-blue-600 bg-blue-50': route.name === 'home' },
+              { 'text-gray-600 hover:bg-gray-50': route.name !== 'home' },
+            ]"
           >
             <LuLayoutDashboard class="w-5 h-5" />
             <span>Dashboard</span>
-          </a>
+          </router-link>
         </li>
-        <li>
-          <a
-            href="#"
-            class="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50"
+        <li
+          :class="[
+            'flex justify-between font-medium',
+            { 'text-blue-600 bg-blue-50': route.name === 'chat' },
+            { 'text-gray-600 hover:bg-gray-50': route.name !== 'chat' },
+          ]"
+        >
+          <router-link
+            to="/chat"
+            :class="['flex flex-1 items-center space-x-3 px-3 py-2 rounded-lg font-medium']"
           >
             <HiChatAlt2 />
             <span>Chat</span>
-          </a>
+          </router-link>
+          <button
+            @click="emit('create')"
+            class="p-2 rounded-lg bg-primary-500 hover:bg-primary-600 transition-colors duration-200 shadow-sm hover:shadow-md"
+            title="Nueva conversación"
+          >
+            <PiPlus
+              :class="[
+                'font-medium',
+                { 'text-blue-600': route.name === 'chat' },
+                { 'text-gray-600': route.name !== 'chat' },
+              ]"
+            />
+          </button>
         </li>
       </ul>
+      <br />
+      <ChatList
+        :chats="chatStore.chats"
+        :current-chat-id="chatStore.currentChat?.id"
+        @select="handleSelectChat"
+        @create="() => {}"
+      />
     </nav>
-
-    <!-- Logout -->
-    <div class="p-4 border-t border-gray-200 mt-auto">
-      <a
-        href="#"
-        class="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50"
-      >
-        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-          <path
-            fill-rule="evenodd"
-            d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z"
-            clip-rule="evenodd"
-          />
-        </svg>
-        <span>Log Out</span>
-      </a>
-    </div>
   </div>
 </template>
 
@@ -59,4 +70,20 @@
 import { LuLayoutDashboard } from 'vue-icons-plus/lu'
 import { HiChatAlt2 } from 'vue-icons-plus/hi'
 import { LuCloudRain } from 'vue-icons-plus/lu'
+import { useRoute, useRouter } from 'vue-router'
+import ChatList from '../chat/ChatList.vue'
+import { useChatStore } from '@/stores/chatStore'
+import { ref } from 'vue'
+import { PiPlus } from 'vue-icons-plus/pi'
+const chatStore = useChatStore()
+const route = useRoute()
+const router = useRouter()
+const showSidebar = ref(true)
+
+function handleSelectChat(chatId: number) {
+  router.push(`/chat/${chatId}`)
+  if (window.innerWidth < 768) {
+    showSidebar.value = false
+  }
+}
 </script>
