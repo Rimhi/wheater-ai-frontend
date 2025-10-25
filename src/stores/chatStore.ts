@@ -36,7 +36,17 @@ export const useChatStore = defineStore('chat', () => {
   }
 
   async function sendMessage(chatId: number, message: string) {
-    if (!currentChat.value || sending.value) return
+    if (!currentChat.value && !sending.value) {
+      const newChat = await createChat(message)
+      if (newChat) {
+        currentChat.value = newChat
+        chatId = newChat.id
+      } else {
+        return
+      }
+    } else if (!currentChat.value || sending.value) {
+      return
+    }
 
     sending.value = true
     error.value = null

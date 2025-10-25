@@ -41,7 +41,7 @@
             <span>Chat</span>
           </router-link>
           <button
-            @click="emit('create')"
+            @click="createNewChat"
             class="p-2 rounded-lg bg-primary-500 hover:bg-primary-600 transition-colors duration-200 shadow-sm hover:shadow-md"
             title="Nueva conversación"
           >
@@ -85,5 +85,10 @@ function handleSelectChat(chatId: number) {
   if (window.innerWidth < 768) {
     showSidebar.value = false
   }
+}
+
+function createNewChat() {
+  chatStore.currentChat = null
+  router.push('/chat')
 }
 </script>
