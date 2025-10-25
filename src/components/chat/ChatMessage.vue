@@ -19,7 +19,11 @@ const formatedResponse = computed(() => {
 
 <template>
   <div
-    :class="['flex w-full mb-4 animate-fade-in', message.is_user ? 'justify-end' : 'justify-start']"
+    :class="[
+      'flex w-full mb-4 animate-fade-in message',
+      message.is_user ? 'justify-end' : 'justify-start',
+    ]"
+    :id="`message-${message.id}`"
   >
     <div
       :class="[

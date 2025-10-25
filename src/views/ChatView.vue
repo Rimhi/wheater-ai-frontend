@@ -14,6 +14,8 @@ onMounted(async () => {
   const chatId = route.params.id
   if (chatId) {
     await chatStore.loadChat(Number(chatId))
+    // Aseguramos el scroll al cargar inicialmente
+    scrollToBottom()
   } else if (chatStore.chats.length > 0) {
     router.push(`/chat/${chatStore.chats[0]?.id}`)
   }
@@ -37,31 +39,37 @@ watch(
   { deep: true },
 )
 
-async function scrollToBottom() {
-  await nextTick()
-  setTimeout(() => {
-    if (messagesContainer.value) {
-      const el = messagesContainer.value
-      el.scrollTop = el.scrollHeight
+function scrollToBottom() {
+  nextTick(() => {
+    if (chatStore.currentChat?.messages?.length) {
+      const lastMessageId =
+        chatStore.currentChat.messages[chatStore.currentChat.messages.length - 1]?.id
+      const lastMessageEl = document.getElementById(`message-${lastMessageId}`)
+
+      if (lastMessageEl) {
+        lastMessageEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        console.log('Scrolling to message:', lastMessageId)
+      } else {
+        console.log('No se encontró el elemento del último mensaje')
+        if (messagesContainer.value) {
+          messagesContainer.value.scrollTop = messagesContainer.value.scrollHeight
+        }
+      }
     }
-  }, 50)
+  })
 }
 
 async function handleSendMessage(message: string) {
   if (chatStore.currentChat) {
     await chatStore.sendMessage(chatStore.currentChat.id, message)
+    scrollToBottom()
   }
-}
-
-function toggleSidebar() {
-  // Implementa la lógica si tienes sidebar para móviles
 }
 </script>
 
 <template>
   <div class="flex flex-1 w-full h-full">
     <main class="flex-1 flex flex-col h-full">
-      <!-- Loader mientras carga el chat -->
       <div
         v-if="chatStore.loading && !chatStore.currentChat"
         class="flex h-full justify-center items-center"
@@ -92,10 +100,9 @@ function toggleSidebar() {
       </div>
 
       <div v-else-if="chatStore.currentChat" class="flex flex-col h-full">
-        <!-- Contenedor de mensajes con scroll -->
         <div
           ref="messagesContainer"
-          class="overflow-auto px-4 py-6 bg-gradient-to-b from-gray-50 to-gray-100"
+          class="flex-1 overflow-auto px-4 py-6 bg-gradient-to-b from-gray-50 to-gray-100 h-[calc(100%-80px)]"
         >
           <div class="max-w-4xl mx-auto">
             <ChatMessage
@@ -105,13 +112,11 @@ function toggleSidebar() {
             />
           </div>
         </div>
-        <div class="sticky bottom-0 bg-white border-t border-gray-300">
+        <div class="sticky bottom-0 bg-white border-t border-gray-300 h-[80px]">
           <ChatInput :disabled="chatStore.sending" @send="handleSendMessage" />
         </div>
-        <!-- Input siempre visible abajo -->
       </div>
 
-      <!-- Estado vacío cuando no hay chat -->
       <div v-else class="flex h-full justify-center items-center">
         <div class="text-center">
           <svg
@@ -130,12 +135,6 @@ function toggleSidebar() {
           </svg>
           <h2 class="text-xl font-semibold text-gray-900 mb-2">No hay conversación seleccionada</h2>
           <p class="text-gray-600 mb-4">Selecciona una conversación de la lista o crea una nueva</p>
-          <button
-            @click="toggleSidebar"
-            class="md:hidden px-6 py-3 bg-blue-500 rounded-lg hover:bg-blue-600 transition-colors"
-          >
-            Ver conversaciones
-          </button>
         </div>
       </div>
     </main>
