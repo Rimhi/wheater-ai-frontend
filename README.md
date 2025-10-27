@@ -1,48 +1,53 @@
-# weather-ai-front
+# Weather AI
 
-This template should help get you started developing with Vue 3 in Vite.
+Aplicación de asistente de clima desarrollada en Vue 3 + Vite. Permite buscar el clima, consultar tu ubicación actual y chatear con un asistente virtual.
 
-## Recommended IDE Setup
+## Características
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Búsqueda y predicción del clima usando [Open-Meteo](https://open-meteo.com/)
+- Geolocalización inversa utilizando [BigDataCloud](https://www.bigdatacloud.net/)
+- Chatbot para consultas de clima con historial de chats
+- Estilos de TailwindCSS
 
-## Recommended Browser Setup
+## Requisitos
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- Node.js >= 18.x
+- npm >= 9.x
 
-## Type Support for `.vue` Imports in TS
+## Instalación
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+1. **Clonar el repositorio:**
 
-## Customize configuration
+git clone https://github.com/tuusuario/nombre-repo.git
+cd nombre-repo
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+2. **Instalar dependencias:**
 
-## Project Setup
-
-```sh
 npm install
-```
 
-### Compile and Hot-Reload for Development
+3. **Configurar variables de entorno:**
 
-```sh
+Crea un archivo `.env` en la raíz del proyecto y pega lo siguiente (ajusta los valores si necesitas usar endpoints distintos):
+
+VITE_API_URL_CHAT=http://localhost:8000/api
+VITE_API_URL_GEO=https://api.bigdatacloud.net/data/reverse-geocode-client
+VITE_API_URL_WEATHER=https://api.open-meteo.com/v1
+VITE_API_URL_GEOCODING=https://geocoding-api.open-meteo.com/v1
+
+4. **Correr el proyecto:**
+
 npm run dev
-```
 
-### Type-Check, Compile and Minify for Production
+5. **Abrir en tu navegador:**
 
-```sh
-npm run build
-```
+Accede normalmente a [http://localhost:5173](http://localhost:5173) (o el puerto que indique la terminal).
 
-### Lint with [ESLint](https://eslint.org/)
+## Scripts básicos
 
-```sh
-npm run lint
-```
+- `npm run dev` – arranca el servidor de desarrollo en modo hot reload
+- `npm run build` – genera la carpeta de distribución para producción
+- `npm run preview` – previsualización del build productivo localmente
+
+## Licencia
+
+MIT
