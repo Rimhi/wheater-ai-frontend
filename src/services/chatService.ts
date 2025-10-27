@@ -50,4 +50,14 @@ export class ChatService {
 
     return await response.json()
   }
+
+  static async deleteChat(chatId: number): Promise<void> {
+    const response = await fetch(`${BASE_URL}/chats/${chatId}`, {
+      method: 'DELETE',
+    })
+
+    if (!response.ok) {
+      throw new Error('Error deleting chat')
+    }
+  }
 }

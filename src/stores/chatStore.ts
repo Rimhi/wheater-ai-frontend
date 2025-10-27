@@ -100,6 +100,22 @@ export const useChatStore = defineStore('chat', () => {
       loading.value = false
     }
   }
+  async function deleteChat(chatId: number) {
+    loading.value = true
+    error.value = null
+    try {
+      await ChatService.deleteChat(chatId)
+      chats.value = chats.value.filter((chat) => chat.id !== chatId)
+      if (currentChat.value?.id === chatId) {
+        currentChat.value = null
+      }
+    } catch (e) {
+      error.value = 'Error eliminando chat'
+      console.error(e)
+    } finally {
+      loading.value = false
+    }
+  }
 
   return {
     chats,
@@ -111,5 +127,6 @@ export const useChatStore = defineStore('chat', () => {
     loadChat,
     sendMessage,
     createChat,
+    deleteChat,
   }
 })
