@@ -18,25 +18,33 @@ Aplicación de asistente de clima desarrollada en Vue 3 + Vite. Permite buscar e
 
 1. **Clonar el repositorio:**
 
-git clone https://github.com/tuusuario/nombre-repo.git
-cd nombre-repo
+```bash
+git clone https://github.com/Rimhi/wheater-ai-frontend.git
+cd wheater-ai-frontend
+```
 
 2. **Instalar dependencias:**
 
+```bash
 npm install
+```
 
 3. **Configurar variables de entorno:**
 
 Crea un archivo `.env` en la raíz del proyecto y pega lo siguiente (ajusta los valores si necesitas usar endpoints distintos):
 
+```bash
 VITE_API_URL_CHAT=http://localhost:8000/api
 VITE_API_URL_GEO=https://api.bigdatacloud.net/data/reverse-geocode-client
 VITE_API_URL_WEATHER=https://api.open-meteo.com/v1
 VITE_API_URL_GEOCODING=https://geocoding-api.open-meteo.com/v1
+```
 
 4. **Correr el proyecto:**
 
+```bash
 npm run dev
+```
 
 5. **Abrir en tu navegador:**
 
